@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smile Dental | Denver's Trusted Family Dentist</title>
+  <meta name="description" content="Smile Dental provides comprehensive dental care for families in Denver CO. Cleanings, cosmetic dentistry, implants, emergency care. Now accepting new patients.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary: #2D6A4F;
+      --secondary: #40916C;
+      --accent: #95D5B2;
+      --bg: #FEFEFE;
+      --surface: #FFFFFF;
+      --text: #1B4332;
+      --text-muted: #6B7280;
+      --radius-card: 12px;
+      --radius-btn: 8px;
+      --radius-input: 6px;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+      overflow-x: hidden;
+      font-size: 1.0625rem;
+    }
+
+    h1, h2, h3 { font-family: 'Playfair Display', serif; text-wrap: balance; }
+    h1 { font-weight: 700; font-size: clamp(2.5rem, 5vw, 4.5rem); line-height: 1.1; }
+    h2 { font-weight: 600; font-size: clamp(1.75rem, 3vw, 2.75rem); line-height: 1.2; }
+    h3 { font-weight: 600; font-size: clamp(1.25rem, 2vw, 1.75rem); line-height: 1.3; }
+    p { max-width: 40ch; }
+
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+    .section { padding: 96px 0; }
+
+    /* ── Nav ── */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(254,254,254,0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+    .nav__inner {
+      max-width: 1280px; margin: 0 auto; padding: 16px 24px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav__logo {
+      font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.25rem;
+      color: var(--primary); text-decoration: none; display: flex; align-items: center; gap: 8px;
+    }
+    .nav__links { display: flex; gap: 32px; align-items: center; }
+    .nav__links a {
+      color: var(--text); text-decoration: none; font-size: 0.9375rem;
+      font-weight: 500; transition: color 0.2s;
+    }
+    .nav__links a:hover { color: var(--primary); }
+
+    /* ── Buttons ── */
+    .btn-primary {
+      background: var(--primary); color: #fff; padding: 14px 28px;
+      border-radius: var(--radius-btn); font-weight: 600; font-size: 1rem;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+      border: none; cursor: pointer; transition: all 0.2s;
+    }
+    .btn-primary:hover { background: #245A42; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(45,106,79,0.3); }
+    .btn-secondary {
+      background: transparent; color: var(--primary); padding: 14px 28px;
+      border-radius: var(--radius-btn); font-weight: 600; font-size: 1rem;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+      border: 1.5px solid var(--primary); cursor: pointer; transition: all 0.2s;
+    }
+    .btn-secondary:hover { background: rgba(45,106,79,0.06); }
+
+    /* ── Hero ── */
+    .hero {
+      padding-top: 140px; padding-bottom: 96px;
+      background: linear-gradient(165deg, var(--bg) 60%, rgba(149,213,178,0.12) 100%);
+    }
+    .hero__grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;
+    }
+    .hero__badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(45,106,79,0.08); color: var(--primary);
+      padding: 6px 14px; border-radius: 100px; font-size: 0.8125rem; font-weight: 600;
+      margin-bottom: 24px;
+    }
+    .hero h1 { margin-bottom: 20px; }
+    .hero__sub { color: var(--text-muted); font-size: 1.125rem; line-height: 1.7; margin-bottom: 32px; max-width: 38ch; }
+    .hero__actions { display: flex; gap: 16px; flex-wrap: wrap; }
+    .hero__visual {
+      position: relative; display: flex; align-items: center; justify-content: center;
+    }
+    .hero__shape {
+      width: 380px; height: 380px; border-radius: 50%;
+      background: linear-gradient(135deg, rgba(45,106,79,0.08), rgba(149,213,178,0.15));
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hero__icon { font-size: 120px; color: var(--primary); opacity: 0.5; }
+    .hero__float {
+      position: absolute; background: var(--surface); border-radius: var(--radius-card);
+      padding: 12px 16px; box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+      border: 1px solid rgba(0,0,0,0.06); font-size: 0.875rem; font-weight: 600;
+    }
+    .hero__float--rating { top: 20%; right: 0; display: flex; align-items: center; gap: 8px; }
+    .hero__float--patients { bottom: 15%; left: -10%; }
+    .hero__stars { color: #F59E0B; }
+
+    /* ── Stats ── */
+    .stats {
+      background: var(--primary); color: #fff; padding: 48px 0;
+    }
+    .stats__grid {
+      display: flex; justify-content: space-around; flex-wrap: wrap; gap: 32px;
+    }
+    .stats__item { text-align: center; }
+    .stats__number { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 700; }
+    .stats__label { font-size: 0.875rem; opacity: 0.8; margin-top: 4px; }
+
+    /* ── Services ── */
+    .services { background: var(--bg); }
+    .services__header { text-align: center; margin-bottom: 64px; }
+    .services__header p { margin: 16px auto 0; color: var(--text-muted); max-width: 50ch; }
+    .services__grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px;
+    }
+    .service-card {
+      background: var(--surface); border: 1px solid rgba(0,0,0,0.06);
+      border-radius: var(--radius-card); padding: 32px; transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .service-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.06); }
+    .service-card:first-child {
+      grid-column: 1 / -1;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center;
+      background: linear-gradient(135deg, rgba(45,106,79,0.04), rgba(149,213,178,0.08));
+    }
+    .service-card__icon {
+      width: 48px; height: 48px; border-radius: 10px;
+      background: rgba(45,106,79,0.08); display: flex; align-items: center; justify-content: center;
+      font-size: 24px; color: var(--primary); margin-bottom: 16px;
+    }
+    .service-card h3 { margin-bottom: 8px; }
+    .service-card p { color: var(--text-muted); font-size: 0.9375rem; max-width: none; }
+
+    /* ── Why Us ── */
+    .why { background: #F8FAF9; }
+    .why__grid {
+      display: grid; grid-template-columns: 1.2fr 1fr; gap: 64px; align-items: center;
+    }
+    .why__list { list-style: none; display: flex; flex-direction: column; gap: 24px; }
+    .why__item { display: flex; gap: 16px; align-items: flex-start; }
+    .why__check {
+      width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0;
+      background: rgba(45,106,79,0.1); display: flex; align-items: center; justify-content: center;
+      color: var(--primary); font-size: 16px;
+    }
+    .why__item h3 { font-family: 'DM Sans', sans-serif; font-size: 1.0625rem; font-weight: 700; margin-bottom: 4px; }
+    .why__item p { color: var(--text-muted); font-size: 0.9375rem; max-width: none; }
+    .why__visual {
+      background: linear-gradient(135deg, rgba(45,106,79,0.06), rgba(149,213,178,0.1));
+      border-radius: 16px; padding: 48px; text-align: center;
+    }
+    .why__big-icon { font-size: 96px; color: var(--primary); opacity: 0.3; }
+
+    /* ── Testimonials ── */
+    .testimonials { background: var(--bg); }
+    .testimonials__header { text-align: center; margin-bottom: 64px; }
+    .testimonials__header p { margin: 16px auto 0; color: var(--text-muted); }
+    .testimonials__grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+    }
+    .testimonial {
+      background: var(--surface); border: 1px solid rgba(0,0,0,0.06);
+      border-radius: var(--radius-card); padding: 32px;
+    }
+    .testimonial__stars { color: #F59E0B; font-size: 1.125rem; margin-bottom: 16px; }
+    .testimonial__text { font-size: 1rem; line-height: 1.7; color: var(--text); margin-bottom: 20px; max-width: none; font-style: italic; }
+    .testimonial__author { font-weight: 700; font-size: 0.9375rem; }
+    .testimonial__role { color: var(--text-muted); font-size: 0.8125rem; }
+
+    /* ── CTA ── */
+    .cta-section {
+      background: var(--primary); color: #fff; text-align: center;
+    }
+    .cta-section h2 { color: #fff; margin-bottom: 16px; }
+    .cta-section p { color: rgba(255,255,255,0.8); margin: 0 auto 32px; max-width: 45ch; }
+    .cta-section .btn-primary { background: #fff; color: var(--primary); }
+    .cta-section .btn-primary:hover { background: #f0f0f0; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+
+    /* ── Contact ── */
+    .contact { background: #F8FAF9; }
+    .contact__grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 64px;
+    }
+    .contact h2 { margin-bottom: 16px; }
+    .contact__sub { color: var(--text-muted); margin-bottom: 32px; }
+    .contact__info { display: flex; flex-direction: column; gap: 20px; }
+    .contact__item { display: flex; align-items: center; gap: 12px; }
+    .contact__item i { font-size: 20px; color: var(--primary); }
+    .contact__item a { color: var(--text); text-decoration: none; }
+    .contact__item a:hover { color: var(--primary); }
+    .contact-form { display: flex; flex-direction: column; gap: 16px; }
+    .form-group label {
+      display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 6px;
+    }
+    .form-group input, .form-group textarea {
+      width: 100%; padding: 12px 16px; border: 1px solid rgba(0,0,0,0.12);
+      border-radius: var(--radius-input); font-family: 'DM Sans', sans-serif;
+      font-size: 1rem; background: var(--surface); transition: border-color 0.2s;
+    }
+    .form-group input:focus, .form-group textarea:focus {
+      outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(45,106,79,0.1);
+    }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+
+    /* ── Footer ── */
+    .footer {
+      background: var(--text); color: rgba(255,255,255,0.7); padding: 48px 0 24px;
+    }
+    .footer__inner {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 48px;
+      padding-bottom: 32px; border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .footer__brand { font-family: 'Playfair Display', serif; color: #fff; font-size: 1.25rem; font-weight: 700; margin-bottom: 8px; }
+    .footer__links { display: flex; gap: 48px; }
+    .footer__col h4 { color: #fff; font-size: 0.875rem; font-weight: 700; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .footer__col a { display: block; color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.9375rem; margin-bottom: 8px; }
+    .footer__col a:hover { color: #fff; }
+    .footer__bottom { text-align: center; padding-top: 24px; font-size: 0.8125rem; }
+    .footer .btn-primary { font-size: 0.875rem; padding: 10px 20px; }
+
+    /* ── Mobile ── */
+    @media (max-width: 768px) {
+      .section { padding: 64px 0; }
+      .hero { padding-top: 100px; padding-bottom: 64px; }
+      .hero__grid, .services__grid, .contact__grid, .testimonials__grid, .why__grid { grid-template-columns: 1fr; }
+      .service-card:first-child { grid-template-columns: 1fr; }
+      .hero__visual { display: none; }
+      .nav__links { display: none; }
+      .stats__grid { flex-direction: column; gap: 24px; }
+      .footer__inner { flex-direction: column; }
+      .footer__links { flex-direction: column; gap: 24px; }
+      body { font-size: 1rem; }
+    }
+
+    /* ── Subtle entrance animations ── */
+    @media (prefers-reduced-motion: no-preference) {
+      .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+      .fade-in.visible { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav__inner">
+      <a href="#" class="nav__logo"><i class="ph-bold ph-tooth"></i> Smile Dental</a>
+      <div class="nav__links">
+        <a href="#services">Services</a>
+        <a href="#why">Why Us</a>
+        <a href="#testimonials">Reviews</a>
+        <a href="#contact">Contact</a>
+        <a href="tel:7205550193" class="btn-primary"><i class="ph-bold ph-phone"></i> (720) 555-0193</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero__grid">
+        <div>
+          <div class="hero__badge"><i class="ph-bold ph-star"></i> Denver's Top-Rated Dental Practice</div>
+          <h1>Your Family Deserves a Dentist Who Listens</h1>
+          <p class="hero__sub">Gentle, judgment-free dental care for every member of your family. Modern technology, honest treatment plans, and a team that remembers your name.</p>
+          <div class="hero__actions">
+            <a href="#contact" class="btn-primary"><i class="ph-bold ph-calendar-check"></i> Book Your Visit</a>
+            <a href="tel:7205550193" class="btn-secondary"><i class="ph-bold ph-phone"></i> Call Now</a>
+          </div>
+        </div>
+        <div class="hero__visual">
+          <div class="hero__shape">
+            <i class="ph-thin ph-tooth hero__icon"></i>
+          </div>
+          <div class="hero__float hero__float--rating">
+            <span class="hero__stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span>4.9 on Google</span>
+          </div>
+          <div class="hero__float hero__float--patients">
+            <i class="ph-bold ph-users" style="color: var(--primary);"></i>&nbsp; 2,400+ patients served
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="container">
+      <div class="stats__grid">
+        <div class="stats__item">
+          <div class="stats__number">15+</div>
+          <div class="stats__label">Years Serving Denver</div>
+        </div>
+        <div class="stats__item">
+          <div class="stats__number">2,400+</div>
+          <div class="stats__label">Happy Patients</div>
+        </div>
+        <div class="stats__item">
+          <div class="stats__number">4.9★</div>
+          <div class="stats__label">Google Rating</div>
+        </div>
+        <div class="stats__item">
+          <div class="stats__number">Same-Day</div>
+          <div class="stats__label">Emergency Appointments</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="services section" id="services">
+    <div class="container">
+      <div class="services__header fade-in">
+        <h2>Complete Dental Care for Denver Families</h2>
+        <p>From routine cleanings to complex restorations, we handle everything under one roof — so you never have to be referred out.</p>
+      </div>
+      <div class="services__grid">
+        <div class="service-card fade-in">
+          <div>
+            <div class="service-card__icon"><i class="ph-bold ph-sparkle"></i></div>
+            <h3>Cosmetic Dentistry</h3>
+            <p>Veneers, whitening, and smile makeovers designed around your face. We use digital previews so you see results before we start.</p>
+          </div>
+          <div style="background: rgba(45,106,79,0.06); border-radius: 8px; height: 200px; display: flex; align-items: center; justify-content: center;">
+            <!-- ASSET: cosmetic-preview.webp -->
+            <i class="ph-thin ph-smiley" style="font-size: 64px; color: var(--primary); opacity: 0.3;"></i>
+          </div>
+        </div>
+        <div class="service-card fade-in">
+          <div class="service-card__icon"><i class="ph-bold ph-shield-check"></i></div>
+          <h3>Preventive Care</h3>
+          <p>Cleanings, exams, and digital X-rays to catch problems early. Most insurance accepted — we handle the paperwork.</p>
+        </div>
+        <div class="service-card fade-in">
+          <div class="service-card__icon"><i class="ph-bold ph-wrench"></i></div>
+          <h3>Restorations</h3>
+          <p>Crowns, bridges, and implants that look and feel natural. Same-day crowns available with our CEREC system.</p>
+        </div>
+        <div class="service-card fade-in">
+          <div class="service-card__icon"><i class="ph-bold ph-first-aid"></i></div>
+          <h3>Emergency Care</h3>
+          <p>Broken tooth? Severe pain? We reserve same-day slots for emergencies. Call and we'll get you in.</p>
+        </div>
+        <div class="service-card fade-in">
+          <div class="service-card__icon"><i class="ph-bold ph-baby"></i></div>
+          <h3>Kids' Dentistry</h3>
+          <p>Gentle, patient care for your little ones. We make first visits fun — no child leaves our office afraid of the dentist.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="why section" id="why">
+    <div class="container">
+      <div class="why__grid">
+        <div>
+          <h2>Why Denver Families Choose Smile Dental</h2>
+          <p style="color: var(--text-muted); margin: 16px 0 32px;">We've been part of this community for over 15 years. Here's what makes us different.</p>
+          <ul class="why__list">
+            <li class="why__item fade-in">
+              <div class="why__check"><i class="ph-bold ph-check"></i></div>
+              <div>
+                <h3>Transparent Pricing</h3>
+                <p>No surprise bills. We explain costs upfront and work with your insurance to maximize benefits.</p>
+              </div>
+            </li>
+            <li class="why__item fade-in">
+              <div class="why__check"><i class="ph-bold ph-check"></i></div>
+              <div>
+                <h3>Modern Technology</h3>
+                <p>Digital X-rays (80% less radiation), intraoral cameras, and same-day CEREC crowns.</p>
+              </div>
+            </li>
+            <li class="why__item fade-in">
+              <div class="why__check"><i class="ph-bold ph-check"></i></div>
+              <div>
+                <h3>Comfort-First Approach</h3>
+                <p>Noise-canceling headphones, warm blankets, and sedation options for anxious patients.</p>
+              </div>
+            </li>
+            <li class="why__item fade-in">
+              <div class="why__check"><i class="ph-bold ph-check"></i></div>
+              <div>
+                <h3>Flexible Scheduling</h3>
+                <p>Early mornings, evenings, and Saturday appointments. Life is busy — we work around your schedule.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="why__visual fade-in">
+          <i class="ph-thin ph-heart hero__icon why__big-icon"></i>
+          <!-- ASSET: office-interior.webp -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="testimonials section" id="testimonials">
+    <div class="container">
+      <div class="testimonials__header fade-in">
+        <h2>What Our Patients Say</h2>
+        <p>Real reviews from real Denver families.</p>
+      </div>
+      <div class="testimonials__grid">
+        <div class="testimonial fade-in">
+          <div class="testimonial__stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="testimonial__text">"I've been terrified of the dentist my whole life. Dr. Martinez and her team completely changed that. They're patient, gentle, and never made me feel judged. I actually look forward to my appointments now."</p>
+          <div class="testimonial__author">Sarah K.</div>
+          <div class="testimonial__role">Patient since 2019</div>
+        </div>
+        <div class="testimonial fade-in">
+          <div class="testimonial__stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="testimonial__text">"They got my son in for an emergency visit within an hour of my call. The front desk was calm, the doctor was thorough, and my son left with a smile. Can't recommend them enough."</p>
+          <div class="testimonial__author">Marcus T.</div>
+          <div class="testimonial__role">Patient since 2021</div>
+        </div>
+        <div class="testimonial fade-in">
+          <div class="testimonial__stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="testimonial__text">"Best dental office in Denver, hands down. Transparent about costs, never pushes unnecessary work, and the office is beautiful. My whole family comes here."</p>
+          <div class="testimonial__author">Jennifer L.</div>
+          <div class="testimonial__role">Patient since 2017</div>
+        </div>
+        <div class="testimonial fade-in">
+          <div class="testimonial__stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="testimonial__text">"I needed a crown and was dreading multiple visits. They did it in ONE appointment with their CEREC machine. In and out in 90 minutes with a perfect fit. Technology is incredible here."</p>
+          <div class="testimonial__author">David R.</div>
+          <div class="testimonial__role">Patient since 2022</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section section">
+    <div class="container">
+      <h2>Ready for a Dentist Who Actually Cares?</h2>
+      <p>New patients welcome. Most insurance accepted. Evening and Saturday appointments available.</p>
+      <a href="#contact" class="btn-primary"><i class="ph-bold ph-calendar-check"></i> Book Your First Visit</a>
+    </div>
+  </section>
+
+  <section class="contact section" id="contact">
+    <div class="container">
+      <div class="contact__grid">
+        <div>
+          <h2>Get in Touch</h2>
+          <p class="contact__sub">Ready to book? Have a question? We'd love to hear from you.</p>
+          <div class="contact__info">
+            <div class="contact__item">
+              <i class="ph-bold ph-phone"></i>
+              <a href="tel:7205550193">(720) 555-0193</a>
+            </div>
+            <div class="contact__item">
+              <i class="ph-bold ph-envelope"></i>
+              <a href="mailto:hello@smiledental.com">hello@smiledental.com</a>
+            </div>
+            <div class="contact__item">
+              <i class="ph-bold ph-map-pin"></i>
+              <span>1847 Market Street, Denver, CO 80202</span>
+            </div>
+            <div class="contact__item">
+              <i class="ph-bold ph-clock"></i>
+              <span>Mon–Fri 7am–7pm · Sat 8am–2pm</span>
+            </div>
+          </div>
+        </div>
+        <form class="contact-form" onsubmit="event.preventDefault(); alert('Thank you! We\'ll be in touch within 1 business day.');">
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" placeholder="Jane Smith" required>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="(720) 555-0000" required>
+          </div>
+          <div class="form-group">
+            <label for="message">How can we help?</label>
+            <textarea id="message" name="message" placeholder="I'd like to schedule a cleaning..." required></textarea>
+          </div>
+          <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;"><i class="ph-bold ph-paper-plane-tilt"></i> Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <div>
+          <div class="footer__brand"><i class="ph-bold ph-tooth"></i> Smile Dental</div>
+          <p style="max-width: 30ch; font-size: 0.9375rem;">Gentle, honest dental care for Denver families since 2009.</p>
+        </div>
+        <div class="footer__links">
+          <div class="footer__col">
+            <h4>Services</h4>
+            <a href="#services">Cosmetic</a>
+            <a href="#services">Preventive</a>
+            <a href="#services">Restorations</a>
+            <a href="#services">Emergency</a>
+          </div>
+          <div class="footer__col">
+            <h4>Contact</h4>
+            <a href="tel:7205550193">(720) 555-0193</a>
+            <a href="mailto:hello@smiledental.com">hello@smiledental.com</a>
+            <a href="#contact">Book Online</a>
+          </div>
+        </div>
+        <div>
+          <a href="tel:7205550193" class="btn-primary"><i class="ph-bold ph-phone"></i> Call Now</a>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        &copy; 2026 Smile Dental. All rights reserved. 1847 Market Street, Denver, CO 80202.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Intersection Observer for fade-in animations
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,67 @@
+{
+  "name": "smile-dental",
+  "niche": "dental",
+  "city": "Denver CO",
+  "track": "auto",
+  "steps": {
+    "scrape": {
+      "status": "complete",
+      "brandData": {
+        "name": "Smile Dental",
+        "tagline": "Professional dental services in Denver CO",
+        "description": "Smile Dental provides expert dental services to homes and businesses in Denver CO.",
+        "niche": "dental",
+        "city": "Denver CO",
+        "colors": {
+          "primary": "#2D6A4F",
+          "secondary": "#40916C",
+          "accent": "#95D5B2",
+          "background": "#FEFEFE",
+          "surface": "#FFFFFF",
+          "text": "#1B4332",
+          "textMuted": "#6B7280"
+        },
+        "fonts": {
+          "heading": "Playfair Display",
+          "body": "DM Sans"
+        },
+        "competitorUrl": "https://www.denverdentist.com",
+        "scrapedContent": ""
+      }
+    },
+    "design": {
+      "status": "complete",
+      "path": "/Users/nicholas/eddie/sites/smile-dental/design.md"
+    },
+    "assets": {
+      "status": "placeholder",
+      "manifest": {
+        "hero": null,
+        "images": [],
+        "video": null,
+        "frames": [],
+        "status": "placeholder"
+      }
+    },
+    "build": {
+      "status": "failed",
+      "result": {
+        "projectDir": "/Users/nicholas/eddie/sites/smile-dental",
+        "designMdPath": "/Users/nicholas/eddie/sites/smile-dental/design.md",
+        "claudeMdPath": "/Users/nicholas/eddie/sites/smile-dental/CLAUDE.md",
+        "buildLog": "Build pass failed:\n",
+        "status": "failed"
+      }
+    },
+    "qa": {
+      "status": "pending",
+      "result": null
+    },
+    "deploy": {
+      "status": "pending",
+      "result": null
+    }
+  },
+  "finalUrl": null,
+  "duration": 1001899
+}
